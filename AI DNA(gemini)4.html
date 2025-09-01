@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI, 조직의 DNA를 바꾸다: 지능형 전환을 위한 전략과 과제</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/subsets/Paperlogy-dynamic-subset.css" type="text/css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Elegant Noir Theme */
+            --c-accent: #D4AF37; /* Gold */
+            --c-accent-secondary: #f5f5f5; /* Off-white */
+            --c-text-light: #f5f5f5;
+            --c-text-dark: #191919;
+            --c-bg-dark: #191919;
+            --c-bg-card: rgba(45, 45, 45, 0.5); /* Made card bg more visible */
+            --c-border: rgba(255, 255, 255, 0.15);
+
+            /* New Color Palette from Guide */
+            --c-org: #0B2A3F; /* Navy */
+            --c-people: #16A5A0; /* Teal */
+            --c-process: #3498DB; /* Blue */
+            --c-culture: #F39C12; /* Orange */
+            --c-challenge: #F39C12;
+            --c-opportunity: #16A5A0;
+
+            /* Increased Font Sizes for Readability */
+            --font-title: 4.8vw;
+            --font-headline: 3.2vw;
+            --font-body: 1.7vw;
+            --font-small: 1.4vw;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        body {
+            font-family: "Paperlogy", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            color: var(--c-text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        #presentation-container {
+            width: 100vw;
+            height: 56.25vw; /* 16:9 aspect ratio */
+            max-height: 100vh;
+            max-width: 177.78vh; /* 16:9 aspect ratio */
+            position: relative;
+            background: radial-gradient(circle, rgba(25, 25, 25, 1) 0%, var(--c-bg-dark) 80%); /* Adjusted Gradient */
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5vw;
+            background-size: cover;
+            background-position: center;
+            gap: 3vh;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+
+        .slide-title {
+            position: absolute;
+            top: 3vw;
+            left: 4vw;
+            font-size: var(--font-small);
+            font-weight: bold;
+            color: var(--c-text-light);
+            opacity: 0.6;
+            background: rgba(0,0,0,0.3);
+            padding: 0.5vw 1vw;
+            border-radius: 10px;
+            z-index: 5; /* Ensure it's on top */
+        }
+
+        /* Slide Layouts */
+        .slide-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 3.5vw;
+            width: 100%;
+            max-width: 95%; /* Increased width */
+        }
+        .slide-layout-centered .slide-content {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        /* Typography */
+        h1, h2, h3, .dominant-visual {
+            animation: fadeInDown 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+        .text-content, .card, .grid-item {
+            animation: fadeInUp 0.8s 0.2s cubic-bezier(0.4, 0, 0.2, 1) both;
+        }
+        h1 { font-size: var(--font-title); font-weight: 900; line-height: 1.2; letter-spacing: 0.02em; }
+        h2 { font-size: var(--font-headline); color: var(--c-text-light); letter-spacing: 0.03em; margin: 0; text-align: center;}
+        
+        .text-content ul { list-style: none; padding: 0;}
+        .text-content li {
+            font-size: var(--font-body);
+            line-height: 1.8;
+            margin-bottom: 2vh;
+            padding-left: 2.5vw;
+            position: relative;
+        }
+        .text-content li::before {
+            content: "\f00c"; /* fa-check */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--c-accent);
+            position: absolute;
+            left: 0;
+            top: 0.5vh;
+            font-size: 1.4vw;
+        }
+
+        /* Dominant Visuals */
+        .dominant-visual { flex-grow: 1; display: flex; justify-content: center; align-items: center; }
+        .dominant-visual .fa-huge { font-size: 20vw; color: var(--c-accent); }
+        .stat-block { text-align: center; }
+        .stat-block .value {
+            font-size: 5vw; font-weight: 900; line-height: 1.1; color: var(--c-accent);
+        }
+        .stat-block .label { font-size: var(--font-small); opacity: 0.8; }
+        
+        /* UI Elements */
+        .card { 
+            background-color: var(--c-bg-card); 
+            border: 1px solid var(--c-border); 
+            border-radius: 16px; 
+            padding: 2vw;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            width: 100%;
+        }
+        
+        /* Navigation */
+        #nav-controls, #slide-counter { z-index: 10; position: absolute; bottom: 2.5vw;}
+        #nav-controls { right: 2.5vw; display: flex; gap: 1vw; }
+        .nav-button {
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white; width: 3.5vw; height: 3.5vw; border-radius: 50%;
+            font-size: 1.4vw; cursor: pointer; transition: background 0.3s, transform 0.2s;
+        }
+        .nav-button:hover { background: var(--c-accent); color: var(--c-text-dark); transform: scale(1.1); }
+        #slide-counter { left: 2.5vw; font-size: var(--font-body); background: var(--c-bg-card); padding: 0.8vw 1.2vw; border-radius: 20px;}
+
+        /* Animations */
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-25px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes dna-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* --- SLIDE-SPECIFIC STYLES --- */
+        
+        #slide-0 .cover-content { text-align: center; }
+        #slide-0 .subtitle { font-size: 1.8vw; margin: 2.5vh 0; opacity: 0.9; }
+        #slide-0 .message {
+            font-size: 1.5vw; margin-top: 6vh; padding: 1.8vh 2.5vw;
+            border: 2px solid var(--c-accent); border-radius: 50px;
+            display: inline-block; background: rgba(212, 175, 55, 0.1);
+        }
+        #slide-0 .icon-ring { display: flex; justify-content: center; gap: 5vw; margin-top: 7vh; }
+        #slide-0 .icon-item { text-align: center; font-size: var(--font-body); }
+        #slide-0 .icon-item .fa-3x { color: var(--c-accent); margin-bottom: 1.5vh; }
+
+        #slide-1 .arrow-flow { display: flex; align-items: center; justify-content: center; gap: 1.5vw; width: 100%; }
+        #slide-1 .arrow-step { background: var(--c-bg-card); padding: 1.8vw; text-align: center; border-radius: 12px; flex: 1; }
+        #slide-1 .arrow-step .fa-2x { margin-bottom: 1.5vh; color: var(--c-accent); }
+        #slide-1 .arrow-flow .fa-long-arrow-right { font-size: 3.5vw; color: var(--c-accent); font-weight: 900; }
+        #slide-1 .kpi-container { display: flex; justify-content: center; gap: 2vw; margin-top: 3vh; align-items: baseline;}
+        #slide-1 .micro-badge { background: var(--c-bg-card); border-radius: 15px; padding: 1vh 1.5vw; font-size: var(--font-small); text-align: center; margin-top: 3vh; }
+
+        #slide-2 .slide-content { display: flex; flex-direction: column; gap: 2.5vh; }
+        #slide-2 .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vw; width: 100%; }
+        #slide-2 .card { display: flex; flex-direction: column; text-align: left; padding: 2vw; }
+        #slide-2 .card h3 { font-size: 1.8vw; color: var(--c-accent); margin-bottom: 1.5vh; display: flex; align-items: center; gap: 1vw; }
+        #slide-2 .card p { font-size: 1.6vw; line-height: 1.6; opacity: 0.9; }
+        #slide-2 .highlight-card { border: 2px solid var(--c-accent); background: rgba(212, 175, 55, 0.1); text-align: center; font-weight: bold; width: 100%;}
+        #slide-2 .source-note { font-size: 1.1vw; opacity: 0.7; text-align: center; margin-top: 2vh; }
+        
+        #slide-3 .slide-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vw; }
+        #slide-3 .card { height: 100%; }
+        .two-column-card { display: flex; flex-direction: column; width: 100%; justify-content: space-around; text-align: center; }
+        .two-column-card .fa-huge { font-size: 9vw; margin-bottom: 2vh; } /* Reduced size */
+        .two-column-card h3 { font-size: 2.2vw; margin-bottom: 2.5vh; border-bottom: 3px solid; padding-bottom: 1.5vh; }
+        .two-column-card.opportunity h3, .two-column-card.opportunity .fa-huge { color: var(--c-opportunity); border-color: var(--c-opportunity); }
+        .two-column-card.challenge h3, .two-column-card.challenge .fa-huge { color: var(--c-challenge); border-color: var(--c-challenge); }
+        #slide-3 .text-content ul { text-align: left; }
+        #slide-3 .opportunity .text-content li::before { color: var(--c-opportunity); }
+        #slide-3 .challenge .text-content li::before { color: var(--c-challenge); }
+
+        #slide-4 .positioning { font-size: var(--font-body); padding: 1.5vh 2.5vw; border-radius: 50px; background: var(--c-bg-card); border-left: 5px solid var(--c-accent); }
+        #slide-4 .kpi-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; width: 100%; }
+        #slide-4 .kpi-card { background: var(--c-bg-card); border-radius: 16px; padding: 1.8vw; border-top: 4px solid var(--c-accent); } /* Reduced padding */
+        #slide-4 .kpi-card h3 { font-size: 1.7vw; margin-bottom: 2vh; display: flex; align-items: center; gap: 1vw; }
+        #slide-4 .kpi-card ul { font-size: 1.3vw; list-style-type: none; line-height: 1.7; padding:0; } /* Reduced font size */
+        #slide-4 .kpi-card li { margin-bottom: 1vh; padding-left: 0; position: relative; }
+        #slide-4 .kpi-card li::before { display: none; }
+        #slide-4 .kpi-card strong { color: var(--c-accent-secondary); font-size: 1.1vw; display: block; margin-top: 1vh; opacity: 0.8; } /* Reduced font size */
+        #slide-4 .kpi-card.quality h3 { color: var(--c-people); } #slide-4 .kpi-card.quality { border-top-color: var(--c-people); }
+        #slide-4 .kpi-card.service h3 { color: var(--c-process); } #slide-4 .kpi-card.service { border-top-color: var(--c-process); }
+        #slide-4 .kpi-card.creation h3 { color: var(--c-culture); } #slide-4 .kpi-card.creation { border-top-color: var(--c-culture); }
+
+        #slide-5 .roadmap-container { width: 100%; display: flex; justify-content: space-around; align-items: flex-start; padding: 2vw 0; position: relative; }
+        #slide-5 .roadmap-connector { position: absolute; top: 3.5vw; left: 10%; width: 80%; height: 4px; background: var(--c-border); z-index: 0; }
+        #slide-5 .roadmap-step { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; padding: 0 1vw; z-index: 1; }
+        #slide-5 .icon-wrapper { width: 7vw; height: 7vw; border-radius: 50%; background: var(--c-bg-dark); border: 4px solid; margin-bottom: 2.5vh; display: flex; justify-content: center; align-items: center; font-size: 3vw; transition: all 0.3s ease; }
+        #slide-5 .step-1 .icon-wrapper { border-color: var(--c-process); color: var(--c-process); }
+        #slide-5 .step-2 .icon-wrapper { border-color: var(--c-people); color: var(--c-people); }
+        #slide-5 .step-3 .icon-wrapper { border-color: var(--c-culture); color: var(--c-culture); }
+        #slide-5 .roadmap-step:hover .icon-wrapper { transform: scale(1.1); box-shadow: 0 0 20px var(--c-accent); border-color: var(--c-accent); }
+        #slide-5 .roadmap-step h3 { font-size: 1.8vw; margin-bottom: 1.5vh; }
+        #slide-5 .step-1 h3 { color: var(--c-process); }
+        #slide-5 .step-2 h3 { color: var(--c-people); }
+        #slide-5 .step-3 h3 { color: var(--c-culture); }
+        #slide-5 .roadmap-step p { font-size: var(--font-small); line-height: 1.6; opacity: 0.8; max-width: 25ch; }
+        #slide-5 .stage-gate { width: 85%; background: var(--c-bg-card); text-align: center; padding: 2vw; border-left: 5px solid var(--c-accent); border-radius: 12px; }
+        #slide-5 .stage-gate p { font-size: var(--font-body); } .ai-champion { color: var(--c-accent); font-weight: bold; }
+
+        #slide-6 .dna-map-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+        #slide-6 .task-grid {
+            display: grid;
+            grid-template-areas:
+                "org people"
+                "culture process";
+            gap: 6vw; /* Further increased gap */
+            width: 100%;
+            height: 100%;
+        }
+        #slide-6 .task-item {
+            background: var(--c-bg-card);
+            border-radius: 16px;
+            padding: 1.5vw;
+            border-left: 6px solid;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: transform 0.3s;
+            height: 60%;
+            width: 60%;
+            text-align: center;
+        }
+        #slide-6 .task-item:hover { transform: scale(1.05); }
+        #slide-6 .org { grid-area: org; justify-self: end; align-self: end; border-color: var(--c-org); }
+        #slide-6 .people { grid-area: people; justify-self: start; align-self: end; border-color: var(--c-people); }
+        #slide-6 .process { grid-area: process; justify-self: start; align-self: start; border-color: var(--c-process); }
+        #slide-6 .culture { grid-area: culture; justify-self: end; align-self: start; border-color: var(--c-culture); }
+        #slide-6 .dna-center {
+            position: absolute;
+            background: var(--c-bg-dark);
+            width: 16vw; /* Further reduced size */
+            height: 16vw; /* Further reduced size */
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.8vw; /* Adjusted font size */
+            box-shadow: 0 0 40px rgba(0,0,0,0.8);
+            z-index: 2;
+            animation: dna-rotate 25s linear infinite;
+        }
+        #slide-6 .dna-center i {
+            font-size: 4.5vw; /* Adjusted icon size */
+            color: var(--c-accent);
+            opacity: 0.8;
+            margin-bottom: 1.5vh;
+        }
+        #slide-6 .task-item h3 {
+            font-size: 1.8vw;
+            margin-bottom: 1vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1vw;
+        }
+        #slide-6 .task-item p {
+            font-size: 1.3vw;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        #slide-7 .slide-content { align-items: stretch; display: flex; flex-direction: column; justify-content: center; gap: 2vh;}
+        #slide-7 .card { display: flex; flex-direction: column; }
+        #slide-7 .card p { font-size: var(--font-body); line-height: 1.6; flex-grow: 1; }
+        #slide-7 .model-label { display: inline-block; padding: 0.5vw 1.2vw; border-radius: 20px; font-size: 1.2vw; font-weight: bold; color: var(--c-text-dark); margin-bottom: 2vh; }
+        #slide-7 .label-gatekeeper { background-color: var(--c-challenge); }
+        #slide-7 .label-enabler { background-color: var(--c-opportunity); }
+        #slide-7 .transition-wrapper { display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; margin: 1vh 0; }
+        #slide-7 .transition-wrapper i { font-size: 3vw; color: var(--c-accent); }
+        #slide-7 .transition-wrapper p { font-size: var(--font-small); background: var(--c-bg-card); padding: 1vw; border-radius: 10px; margin-top: 1vh;}
+
+        #slide-8 .pipe-flow { display: flex; width: 100%; align-items: stretch; gap: 1.5vw; }
+        #slide-8 .pipe-step { flex: 1; background: var(--c-bg-card); padding: 2vw; border-radius: 12px; text-align: center; display:flex; flex-direction:column; }
+        #slide-8 .pipe-step .icon-part { flex-grow: 1; }
+        #slide-8 .pipe-step .fa-3x { margin-bottom: 1.5vh; }
+        #slide-8 .pipe-step h3 { font-size: 1.8vw; margin-bottom: 1vh; }
+        #slide-8 .pipe-step .desc { font-size: var(--font-small); opacity: 0.8; margin-bottom: 1.5vh; }
+        #slide-8 .pipe-step .label { display: inline-block; padding: 0.4vw 1vw; border-radius: 15px; font-size: var(--font-small); color: var(--c-text-light); margin-top: auto; }
+        #slide-8 .label.asset { background-color: var(--c-process); }
+        #slide-8 .label.standard { background-color: #7f8c8d; }
+        #slide-8 .label.security { background-color: #c0392b; }
+        #slide-8 .pipe-flow .fa-arrow-right { font-size: 3.5vw; color: var(--c-accent); align-self: center; }
+
+        #slide-9 .comparison-table { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; }
+        #slide-9 .comparison-col { background: var(--c-bg-card); padding: 2vw; border-radius: 16px; }
+        #slide-9 .comparison-col h3 { font-size: 2vw; text-align: center; margin-bottom: 2vh; border-bottom: 2px solid; padding-bottom: 1.5vh; }
+        #slide-9 .traditional h3 { color: #c0392b; border-color: #c0392b; }
+        #slide-9 .agile h3 { color: var(--c-people); border-color: var(--c-people); }
+        #slide-9 .comparison-col ul { list-style: none; padding: 0; }
+        #slide-9 .comparison-col li { font-size: var(--font-body); line-height: 1.7; margin-bottom: 1.5vh; }
+
+        #slide-10 .slide-content { grid-template-columns: 1.2fr 1fr; }
+        #slide-10 .image-container { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }
+        #slide-10 .image-container img { width: 100%; height: 100%; object-fit: cover; }
+        #slide-10 .talent-title { font-family: 'Orbitron', sans-serif; font-size: 1.8vw; color: var(--c-accent); margin: 1vh 0; text-align: left; }
+        #slide-10 .competency-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vw; width: 100%; }
+        #slide-10 .competency-card { background: var(--c-bg-card); border-radius: 12px; padding: 1.5vw; text-align: center; border-top: 4px solid var(--c-accent); }
+        #slide-10 .competency-card .fa-2x { color: var(--c-accent); margin-bottom: 1vh; }
+        #slide-10 .competency-card h3 { font-size: 1.6vw; margin: 0; }
+        #slide-10 .competency-card p { font-size: var(--font-small); opacity: 0.8;}
+
+        #slide-11 .slide-content { grid-template-columns: 1.2fr 1fr; }
+        #slide-11 .text-content { display: flex; flex-direction: column; justify-content: center; gap: 4vh; }
+        #slide-11 .program-steps { display: flex; flex-direction: column; gap: 2.5vh; width: 100%; }
+        #slide-11 .program-step { display: flex; align-items: center; background: var(--c-bg-card); padding: 1.8vw; border-radius: 12px; }
+        #slide-11 .program-step .badge { font-size: 3.5vw; margin-right: 2.5vw; }
+        #slide-11 .bronze .badge { color: #cd7f32; } .silver .badge { color: #c0c0c0; } .gold .badge { color: var(--c-accent); }
+        #slide-11 .program-step h3 { font-size: 1.8vw; margin: 0; }
+        #slide-11 .program-step p { font-size: var(--font-small); opacity: 0.8; }
+        #slide-11 .bottom-line { font-size: var(--font-body); text-align: center; background: var(--c-bg-card); padding: 1.5vw; border-radius: 12px; }
+        #slide-11 .image-container { width: 100%; height: 100%; border-radius: 16px; overflow: hidden; }
+        #slide-11 .image-container img { width: 100%; height: 100%; object-fit: cover; }
+
+
+        #slide-12 .career-path-flow { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 0.8vw; width: 100%; }
+        #slide-12 .path-step { background: var(--c-bg-card); padding: 1vw 1.3vw; border-radius: 8px; font-size: 1.2vw; text-align: center; white-space: nowrap; } /* Adjusted */
+        #slide-12 .path-step.highlight { border: 2px solid var(--c-accent); font-weight: bold; transform: scale(1.05); }
+        #slide-12 .path-arrow { font-size: 1.5vw; color: var(--c-accent-secondary); } /* Adjusted */
+        #slide-12 .text-content { width: 100%; }
+
+        #slide-13 .process-bands { display: flex; flex-direction: column; gap: 1.8vh; width: 100%; }
+        #slide-13 .process-band { background: var(--c-bg-card); padding: 1.2vw; border-radius: 12px; display: flex; align-items: center; }
+        #slide-13 .band-content { flex-grow: 1; }
+        #slide-13 .band-content h3 { font-family: 'Orbitron', sans-serif; font-size: 1.5vw; margin: 0 0 0.5vh 0; color: var(--c-accent); }
+        #slide-13 .band-content p { font-size: 1.2vw; opacity: 0.9; }
+        #slide-13 .status-dot { width: 1.2vw; height: 1.2vw; border-radius: 50%; display: inline-block; margin-left: 1vw; flex-shrink: 0;}
+        #slide-13 .status-done { background-color: #27ae60; }
+        #slide-13 .status-wip { background-color: var(--c-process); }
+        #slide-13 .status-planned { background-color: #7f8c8d; }
+        #slide-13 .legend { display: flex; gap: 1.5vw; margin-top: 3vh; font-size: var(--font-small); }
+        #slide-13 .legend-item { display: flex; align-items: center; gap: 0.5vw; }
+
+        #slide-14 { justify-content: flex-start; padding-top: 12vw; }
+        #slide-14 .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2vw; width: 100%; }
+        #slide-14 .grid-item { background-color: var(--c-bg-card); border-left: 6px solid; padding: 2.5vw; border-radius: 12px; transition: transform 0.3s; display: flex; flex-direction: column; justify-content: center; text-align: center;}
+        #slide-14 .grid-item:hover { transform: translateY(-10px); }
+        #slide-14 .grid-item h3 { font-size: 2vw; margin-bottom: 1.5vh; }
+        #slide-14 .grid-item p { font-size: 2.2vw; line-height: 1.4; font-weight: 500; }
+        #slide-14 .grid-item:nth-child(1) { border-color: #bdc3c7; }
+        #slide-14 .grid-item:nth-child(2) { border-color: var(--c-process); }
+        #slide-14 .grid-item:nth-child(3) { border-color: var(--c-people); }
+        #slide-14 .grid-item:nth-child(4) { border-color: var(--c-accent); background: rgba(212, 175, 55, 0.1); }
+
+        #slide-15 .slide-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5vw; align-items: stretch; }
+        #slide-15 .card { height: 100%; }
+        #slide-15 .card .fa-huge { font-size: 9vw; } /* Reduced size */
+        #slide-15 .card.culture .fa-huge { color: var(--c-accent); }
+        #slide-15 .card.risk .fa-huge { color: var(--c-culture); }
+        #slide-15 .text-content li::before { color: var(--c-accent); }
+        #slide-15 .risk .text-content li::before { color: var(--c-culture); }
+
+        #slide-16 .grid-2x2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2vw;
+            width: 100%;
+        }
+        #slide-16 .conclusion-card {
+            background-color: #2c2c2e;
+            border-radius: 20px;
+            padding: 2vw;
+            border-left: 8px solid;
+            transition: transform 0.3s;
+            text-align: left;
+        }
+        #slide-16 .conclusion-card:hover {
+            transform: translateY(-5px);
+        }
+        #slide-16 .conclusion-card h3 {
+            font-size: 1.8vw;
+            margin-bottom: 1.5vh;
+        }
+        #slide-16 .conclusion-card p {
+            font-size: 1.4vw;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+        #slide-16 .conclusion-card.org { border-color: var(--c-process); }
+        #slide-16 .conclusion-card.people { border-color: var(--c-people); }
+        #slide-16 .conclusion-card.process { border-color: #64b5f6; } /* Lighter blue for visual distinction */
+        #slide-16 .conclusion-card.culture { border-color: var(--c-culture); }
+
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+        <div id="slides-wrapper">
+
+            <!-- Slide 0: 표지 -->
+            <section class="slide active" id="slide-0">
+                <div class="cover-content">
+                    <h1 style="font-size: 5.5vw;">AI, 조직의 DNA를 바꾸다</h1>
+                    <p class="subtitle">지능형 전환(Intelligent Transformation)을 위한 전략과 과제</p>
+                    <div class="icon-ring">
+                        <div class="icon-item"><i class="fas fa-sitemap fa-3x"></i><br>조직</div>
+                        <div class="icon-item"><i class="fas fa-users fa-3x"></i><br>인력</div>
+                        <div class="icon-item"><i class="fas fa-cogs fa-3x"></i><br>프로세스</div>
+                        <div class="icon-item"><i class="fas fa-lightbulb fa-3x"></i><br>문화</div>
+                    </div>
+                    <p class="message">“지능형 심사 지원 핵심 파트너로의 전환 가속화”</p>
+                </div>
+            </section>
+
+            <!-- Slide 1: 서론 – 패러다임 전환 -->
+            <section class="slide" id="slide-1">
+                <div class="slide-title">1. 서론 – 패러다임 전환</div>
+                <div class="slide-content">
+                    <div class="dominant-visual">
+                        <div>
+                            <div class="arrow-flow">
+                                <div class="arrow-step"><i class="fas fa-file-alt fa-2x"></i><br>절차 중심</div>
+                                <i class="fas fa-long-arrow-right"></i>
+                                <div class="arrow-step"><i class="fas fa-database fa-2x"></i><br>데이터 중심</div>
+                                <i class="fas fa-long-arrow-right"></i>
+                                <div class="arrow-step"><i class="fas fa-robot fa-2x"></i><br>AI-협업 중심</div>
+                            </div>
+                            <div class="kpi-container">
+                                <div class="stat-block"><div class="value">7.6%↑</div><div class="label">평균 부가가치</div></div>
+                                <div class="stat-block"><div class="value">4%↑</div><div class="label">평균 매출</div></div>
+                                <div class="stat-block"><div class="value">84.3%</div><div class="label">생성형AI효과 만족</div></div>
+                            </div>
+                            <div class="micro-badge">해외 특허청 사례: 심사시간 최대 50%↓, 적체 80%↓</div>
+                        </div>
+                    </div>
+                    <div class="text-content">
+                        <h2>생성형 AI <br>IP 서비스 방식 재정의</h2>
+                        <ul>
+                            <li><strong>구조적 변화:</strong> 법률·컨설팅 중심 프로세스의 근본적 혁신 촉발</li>
+                            <li><strong>환경 재설정:</strong> 비즈니스 모델과 경쟁 환경의 재정의</li>
+                            <li><strong>생존 전략:</strong> AI 도입은 선택이 아닌 필수 생존 전략으로 부상</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Slide 2: 보고서 참고자료 -->
+            <section class="slide slide-layout-centered" id="slide-2">
+                 <div class="slide-title">2. 보고서 참고자료</div>
+                 <h2>선도사례 벤치마킹을 통한 전사 AI 도입 체계화</h2>
+                 <div class="slide-content">
+                    <div class="card-grid">
+                        <div class="card">
+                            <h3><i class="fas fa-bullseye"></i> 작성 목적</h3>
+                            <p>선도기업·정부·글로벌 기관의 자료를 분석하여 AI 대응 조직설계와 관점별 확산의 공통분모 도출</p>
+                        </div>
+                        <div class="card">
+                            <h3><i class="fas fa-file-invoice"></i> 보고서 프롬프트</h3>
+                            <p>지능형 전환을 위한 전략·과제와 운영표준을 도출하고 우리 기관 상황에 적용 방안 제시</p>
+                        </div>
+                    </div>
+                    <div class="card highlight-card">
+                        <p>단순히 AI 활용 가능성을 넘어, 이미 시작된 AI 혁신을 우리 모두가 체감하고 선제적으로 대응할 필요성 강조</p>
+                    </div>
+                    <p class="source-note">“효과적인 AI 전문센터(AI Center of Excellence) 구성하기 – Oracle” 포함 40여개의 자료 참고</p>
+                 </div>
+            </section>
+
+            <!-- Slide 3: 기회와 도전 -->
+            <section class="slide slide-layout-centered" id="slide-3">
+                 <div class="slide-title">3. 기회와 도전</div>
+                 <h2>AI, 우리에게 기회이자 도전</h2>
+                 <div class="slide-content">
+                     <div class="card two-column-card opportunity">
+                         <i class="fas fa-check-circle fa-huge"></i>
+                         <h3>기회 (Opportunity)</h3>
+                         <div class="text-content">
+                             <ul>
+                                 <li><strong>심사 품질 제고:</strong> 의미 기반 검색·자동 구성대비표로 일관성 강화</li>
+                                 <li><strong>신규 IP 서비스:</strong> 특허 분석 리포트·RAG 검색·인사이트 구독형 사업 창출</li>
+                                 <li><strong>운영 효율:</strong> 반복작업 자동화로 고부가 분석에 시간 재배분</li>
+                             </ul>
+                         </div>
+                     </div>
+                     <div class="card two-column-card challenge">
+                         <i class="fas fa-triangle-exclamation fa-huge"></i>
+                         <h3>도전 (Challenge)</h3>
+                         <div class="text-content">
+                             <ul>
+                                 <li><strong>AI 도입은 필수 전략:</strong> 빠른 추격보다 선제적 표준화·플랫폼화 필요</li>
+                                 <li><strong>조직·역량 전환:</strong> AI 시대에 맞는 조직, 인력, 프로세스의 전면적 전환 요구</li>
+                                 <li><strong>리스크:</strong> 데이터 보안·윤리·품질검증 체계 의무화</li>
+                             </ul>
+                         </div>
+                     </div>
+                 </div>
+            </section>
+            
+            <!-- Slide 4: 지능형 전환을 위한 종합전략 (KPI) -->
+            <section class="slide slide-layout-centered" id="slide-4">
+                <div class="slide-title">4. 지능형 전환을 위한 종합전략</div>
+                <h2>가치 중심의 핵심 성과 지표(KPI)</h2>
+                <div class="positioning">“국가 IP 경쟁력 강화를 위한 지능형 심사 지원 핵심 파트너”</div>
+                <div class="kpi-layout">
+                    <div class="kpi-card quality">
+                        <h3><i class="fas fa-award"></i> 심사 품질 제고</h3>
+                        <ul>
+                            <li>AI 검색 정확도 기반 활용률 상승</li>
+                            <li>심사 품질 만족도 (정기 설문)</li>
+                            <li><strong>측정: 분기 단위, 과업 난이도 보정</strong></li>
+                        </ul>
+                    </div>
+                    <div class="kpi-card service">
+                        <h3><i class="fas fa-chart-line"></i> 분석 서비스 고도화</h3>
+                        <ul>
+                            <li>AI 기반 검색·분석 서비스 만족도</li>
+                            <li>AI 심층 기술동향 보고서 발간 건수</li>
+                            <li><strong>측정: 이용률/재구독율 트래킹</strong></li>
+                        </ul>
+                    </div>
+                    <div class="kpi-card creation">
+                        <h3><i class="fas fa-lightbulb"></i> 신규 지식 서비스 창출</h3>
+                        <ul>
+                            <li>민간 대상 AI 검색 서비스 매출/고객 수</li>
+                            <li>인사이트 구독·컨설팅 전환 실적</li>
+                            <li><strong>측정: 파일럿→상용 전환율</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Slide 5: 변화관리 로드맵 -->
+            <section class="slide slide-layout-centered" id="slide-5">
+                <div class="slide-title">5. 변화관리 로드맵</div>
+                <h2>변화관리 로드맵 (3-Step)</h2>
+                <div class="roadmap-container">
+                    <div class="roadmap-connector"></div>
+                    <div class="roadmap-step step-1">
+                        <div class="icon-wrapper"><i class="fas fa-flask"></i></div>
+                        <h3>1단계: 탐색 및 파일럿</h3>
+                        <p>상용 AI 시범 도입으로 빠른 성공사례(Quick-Win) 발굴 및 효과 가시화 (현황: 보고서 작성 시스템 개발 완료)</p>
+                    </div>
+                    <div class="roadmap-step step-2">
+                        <div class="icon-wrapper"><i class="fas fa-broadcast-tower"></i></div>
+                        <h3>2단계: 확산 및 고도화</h3>
+                        <p>검증된 모델을 타 부서로 확산하고, 기관 특화 AI 모델(LLM) 개발</p>
+                    </div>
+                    <div class="roadmap-step step-3">
+                        <div class="icon-wrapper"><i class="fas fa-puzzle-piece"></i></div>
+                        <h3>3단계: 전사적 통합</h3>
+                        <p>모든 핵심 업무에 AI를 통합하여 지속 가능한 혁신 체계 구축</p>
+                    </div>
+                </div>
+                <div class="stage-gate">
+                    <p><strong>내부저항 소통 전략:</strong> 'AI가 내 일을 대체할 것'이라는 불안감 해소를 위해 심리적 안정감 지원 및 변화주도 그룹 '<span class="ai-champion">AI 챔피언</span>' 발굴</p>
+                </div>
+            </section>
+
+            <!-- Slide 6: 4대 핵심과제 전체 지도 -->
+            <section class="slide slide-layout-centered" id="slide-6">
+                <div class="slide-title">6. 4대 핵심과제 전체 지도</div>
+                <h2>4대 핵심과제</h2>
+                <div class="dna-map-container">
+                    <div class="dna-center">
+                        <i class="fas fa-dna"></i>
+                        <span>AI DNA<br>내재화</span>
+                    </div>
+                    <div class="task-grid">
+                        <div class="task-item org">
+                            <h3><i class="fas fa-sitemap"></i> ① 조직 구조</h3>
+                            <p>AI CoE 설립 / 데이터 거버넌스 / 애자일 협업</p>
+                        </div>
+                        <div class="task-item people">
+                            <h3><i class="fas fa-users"></i> ② 인력 역량</h3>
+                            <p>미래 인재상 / 역량 강화 / 커리어 패스</p>
+                        </div>
+                        <div class="task-item culture">
+                            <h3><i class="fas fa-lightbulb"></i> ④ 조직문화</h3>
+                            <p>실패 허용 문화 / 심리적 안전감 / 윤리·보안</p>
+                        </div>
+                        <div class="task-item process">
+                            <h3><i class="fas fa-cogs"></i> ③ 프로세스 혁신</h3>
+                            <p>Human-AI 협업 / 전주기 혁신 / 플랫폼화</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: 조직 구조 – AI CoE -->
+            <section class="slide slide-layout-centered" id="slide-7">
+                <div class="slide-title">7. 핵심과제1: 조직 구조 – AI CoE</div>
+                <h2>AI 혁신의 컨트롤 타워, CoE의 단계적 발전 모델</h2>
+                <div class="slide-content">
+                    <div class="card">
+                        <span class="model-label label-gatekeeper">초기: 중앙집중형</span>
+                        <h3><i class="fas fa-dungeon"></i> 역할: Gatekeeper</h3>
+                        <p>임원 직속 독립 조직, 전사 AI 프로젝트 통제 및 표준화 주도. 강력한 실행력, 도입 초기 혼란 및 <strong>Shadow IT</strong> 방지</p>
+                    </div>
+                    <div class="transition-wrapper">
+                        <i class="fas fa-arrow-down"></i>
+                        <p><strong>전환기준(Maturity Index)</strong>: 전사 AI 리터러시, 프로젝트 성공률 등</p>
+                    </div>
+                    <div class="card">
+                        <span class="model-label label-enabler">성숙: 자문·연합형</span>
+                        <h3><i class="fas fa-hands-helping"></i> 역할: Enabler</h3>
+                        <p>현업 부서 지원 및 자문, 표준 플랫폼 및 가이드라인 제공. 병목 현상 방지, 혁신 속도 가속화, 전사적 AI 역량 상향 평준화</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: 데이터 거버넌스 -->
+            <section class="slide slide-layout-centered" id="slide-8">
+                 <div class="slide-title">8. 핵심과제1: 데이터 거버넌스</div>
+                 <h2>데이터 거버넌스: AI의 심장</h2>
+                 <div class="pipe-flow">
+                     <div class="pipe-step">
+                         <div class="icon-part">
+                            <i class="fas fa-download fa-3x" style="color:var(--c-process)"></i>
+                            <h3>수집</h3>
+                            <p class="desc">데이터 '교통 규칙'을 만드는 핵심 조직, 데이터 거버넌스 위원회 설립</p>
+                         </div>
+                         <span class="label asset">자산</span>
+                     </div>
+                     <i class="fas fa-arrow-right"></i>
+                     <div class="pipe-step">
+                         <div class="icon-part">
+                            <i class="fas fa-archive fa-3x" style="color:#7f8c8d"></i>
+                            <h3>관리</h3>
+                            <p class="desc">필요한 데이터를 빠르게 찾는 '지도', 데이터 카탈로그 구축</p>
+                         </div>
+                         <span class="label standard">표준</span>
+                     </div>
+                      <i class="fas fa-arrow-right"></i>
+                      <div class="pipe-step">
+                         <div class="icon-part">
+                            <i class="fas fa-share-square fa-3x" style="color:#c0392b"></i>
+                            <h3>활용</h3>
+                            <p class="desc">핵심 자산을 보호하는 '방패', 강화된 보안 및 접근 통제</p>
+                         </div>
+                         <span class="label security">보안</span>
+                     </div>
+                 </div>
+            </section>
+            
+            <!-- Slide 9: 애자일 협업 운영 -->
+            <section class="slide slide-layout-centered" id="slide-9">
+                <div class="slide-title">9. 핵심과제1: 애자일 협업 운영</div>
+                <h2>애자일 협업: 혁신의 속도 향상</h2>
+                <div class="comparison-table">
+                    <div class="comparison-col traditional">
+                        <h3>전통 방식</h3>
+                        <ul>
+                           <li>- 기능 중심 사일로</li>
+                           <li>- 순차적·단계적 진행</li>
+                           <li>- 변화 대응 속도 저하</li>
+                           <li>- 최종 단계 결과물 확인</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-col agile">
+                        <h3>애자일 방식</h3>
+                        <ul>
+                           <li>+ 목표 중심 다기능팀</li>
+                           <li>+ 반복적 실행과 개선</li>
+                           <li>+ 변화에 즉각적 대응</li>
+                           <li>+ 지속적 피드백으로 완성도 향상</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: 미래 인재상 -->
+            <section class="slide slide-layout-alternating" id="slide-10">
+                <div class="slide-title">10. 핵심과제2: 미래 인재상</div>
+                <div class="slide-content">
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Future Talent Working">
+                    </div>
+                    <div class="text-content">
+                        <h2>미래 인재상</h2>
+                        <h3 class="talent-title">AI-Augmented IP Analyst</h3>
+                        <p style="font-size: 1.5vw; line-height: 1.6; margin-bottom: 3vh;">AI와 협력하여 데이터 기반의 깊이 있는 통찰력을 창출하고, 새로운 가치를 제공하는 특허 분석 전문가</p>
+                        <div class="competency-grid">
+                            <div class="competency-card"><i class="fas fa-robot fa-2x"></i><h3>AI 활용 능력</h3><p>프롬프트 엔지니어링</p></div>
+                            <div class="competency-card"><i class="fas fa-brain fa-2x"></i><h3>비판적 사고</h3><p>결과물 오류, 편향 검증</p></div>
+                            <div class="competency-card"><i class="fas fa-microscope fa-2x"></i><h3>도메인 전문성</h3><p>기술적·법적 최종 판단</p></div>
+                            <div class="competency-card"><i class="fas fa-balance-scale fa-2x"></i><h3>윤리적 판단력</h3><p>책임감 있는 AI 활용</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 11: 역량 강화 프로그램 -->
+            <section class="slide slide-layout-alternating" id="slide-11">
+                <div class="slide-title">11. 핵심과제2: 역량 강화 프로그램</div>
+                <div class="slide-content">
+                    <div class="text-content">
+                        <h2>단계별 역량 강화 프로그램</h2>
+                        <div class="program-steps">
+                            <div class="program-step bronze"><span class="badge"><i class="fas fa-medal"></i></span><div><h3>기초 (Bronze)</h3><p>전 직원 AI 기본 개념 이해 및 윤리 의식 함양</p></div></div>
+                            <div class="program-step silver"><span class="badge"><i class="fas fa-medal"></i></span><div><h3>심화 (Silver)</h3><p>AI를 활용한 업무 생산성 및 분석 품질 향상</p></div></div>
+                            <div class="program-step gold"><span class="badge"><i class="fas fa-medal"></i></span><div><h3>전문가 (Gold)</h3><p>AI 모델 개발 및 관리 역량 내재화</p></div></div>
+                        </div>
+                        <div class="bottom-line">정기 교육과 내부 인증 제도를 통한 <br><strong>'짧지만 꾸준한 학습'</strong> 문화 조성</div>
+                    </div>
+                    <div class="image-container">
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=1587&auto-format&fit=crop&ixlib-rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Team learning together">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 12: 커리어 패스 재설계 -->
+            <section class="slide slide-layout-centered" id="slide-12">
+                <div class="slide-title">12. 핵심과제2: 커리어 패스 재설계</div>
+                <h2>'정보 검색자'에서 '지식 분석가'로</h2>
+                <div class="career-path-flow">
+                    <div class="path-step">초임 조사 연구원</div> <i class="fas fa-arrow-right path-arrow"></i>
+                    <div class="path-step">AI-지원 조사 연구원</div> <i class="fas fa-arrow-right path-arrow"></i>
+                    <div class="path-step highlight">Validator<br>(IP 데이터 검증 전문가)</div> <i class="fas fa-arrow-right path-arrow"></i>
+                    <div class="path-step">IP 인사이트 플래너</div> <i class="fas fa-arrow-right path-arrow"></i>
+                    <div class="path-step highlight">Integrator<br>(AI-특허 융합 기획자)</div>
+                </div>
+                <div class="text-content" style="width: 80%; margin-top: 3vh;">
+                    <ul>
+                        <li><strong>역할 전환:</strong> 단순 검색/초안 작성 → AI 결과 검증 및 심층 분석 중심으로 고도화</li>
+                        <li><strong>신규 역할:</strong> AI 결과물 품질을 보완하는 <strong>Validator</strong>, AI 기반 신규 서비스를 기획하는 <strong>Integrator</strong></li>
+                    </ul>
+                </div>
+            </section>
+            
+            <!-- Slide 13: 프로세스 혁신 -->
+            <section class="slide slide-layout-centered" id="slide-13">
+                <div class="slide-title">13. 핵심과제3: 프로세스 혁신</div>
+                <h2>Human-AI Collaboration 모델 전면 도입</h2>
+                <div class="process-bands">
+                    <div class="process-band">
+                        <div class="band-content"><h3>기술파악</h3><p>핵심 구성요소 자동 요약 및 정리 - 내부 LLM 이용</p></div><span class="status-dot status-done"></span>
+                    </div>
+                    <div class="process-band">
+                        <div class="band-content"><h3>키워드/검색식</h3><p>유사어·동의어 추천 및 자연어 질의 자동 변환</p></div><span class="status-dot status-planned"></span>
+                    </div>
+                    <div class="process-band">
+                        <div class="band-content"><h3>타국심사</h3><p>해외 패밀리·거절이유 자동 파악 및 요약</p></div><span class="status-dot status-wip"></span>
+                    </div>
+                    <div class="process-band">
+                        <div class="band-content"><h3>조사</h3><p>수천 건 문헌을 유사도 기반으로 자동 랭킹 - 내부 LLM 이용</p></div><span class="status-dot status-planned"></span>
+                    </div>
+                    <div class="process-band">
+                        <div class="band-content"><h3>분석/보고/검수</h3><p>보고서 초안 자동 생성 및 오류 검수 - 내부 LLM 이용</p></div><span class="status-dot status-done"></span>
+                    </div>
+                </div>
+                 <div class="legend">
+                    <div class="legend-item"><span class="status-dot status-done"></span> 완료</div>
+                    <div class="legend-item"><span class="status-dot status-wip"></span> 개발중</div>
+                    <div class="legend-item"><span class="status-dot status-planned"></span> 계획</div>
+                </div>
+            </section>
+
+            <!-- Slide 14: 플랫폼화 로드맵 -->
+            <section class="slide slide-layout-centered" id="slide-14">
+                <div class="slide-title">14. 핵심과제3: 로드맵(플랫폼화)</div>
+                <h2>최종 목표: 플랫폼화</h2>
+                 <div class="grid-2x2">
+                     <div class="grid-item"><h3>1. 도구</h3><p>각 사업별 분절된 조사 지원 도구 개발</p></div>
+                     <div class="grid-item"><h3>2. 검색</h3><p>RAG 기반의 차세대 특허 검색 모델 개발</p></div>
+                     <div class="grid-item"><h3>3. 분석</h3><p>AI 기반의 심층 특허 분석 및 전략 도출</p></div>
+                     <div class="grid-item"><h3>4. 플랫폼</h3><p>검색-분석-컨설팅 통합 서비스 플랫폼 완성</p></div>
+                 </div>
+            </section>
+            
+            <!-- Slide 15: 문화·리스크 -->
+            <section class="slide slide-layout-centered" id="slide-15">
+                <div class="slide-title">15. 핵심과제4: 문화·리스크</div>
+                <h2>혁신 문화 조성과 리스크 관리</h2>
+                 <div class="slide-content">
+                     <div class="card two-column-card culture">
+                         <i class="fas fa-rocket fa-huge"></i>
+                         <h3>혁신 친화적 문화 조성</h3>
+                         <div class="text-content">
+                             <ul>
+                                 <li><strong>핵심 가치:</strong> 실패는 '비용'이 아닌 '학습 자산'으로 인식</li>
+                                 <li><strong>안전한 공간:</strong> '사내 AI 실험 플랫폼' 등 안전한 실험 공간 제공</li>
+                                 <li><strong>심리적 안전감:</strong> 실패 경험 공유 및 포상으로 도전 장려</li>
+                             </ul>
+                         </div>
+                     </div>
+                     <div class="card two-column-card risk">
+                         <i class="fas fa-shield-alt fa-huge"></i>
+                         <h3>체계적 리스크 관리</h3>
+                         <div class="text-content">
+                             <ul>
+                                 <li><strong>핵심 원칙:</strong> 최종 책임은 AI가 아닌 '사람과 조직'</li>
+                                 <li><strong>다단계 검증:</strong> AI 결과물은 2인 이상 전문가 교차 검증 의무화</li>
+                                 <li><strong>책임소재 명확화:</strong> 오류 발생 시 책임소재 명확화</li>
+                             </ul>
+                         </div>
+                     </div>
+                 </div>
+            </section>
+            
+            <!-- Slide 16: 결론 -->
+            <section class="slide slide-layout-centered" id="slide-16">
+                 <div class="slide-title">16. 결론 – 4대 과제</div>
+                 <h2>결론: AI를 핵심 DNA로 내재화</h2>
+                 <div class="grid-2x2">
+                     <div class="conclusion-card org"><h3>조직 혁신</h3><p>AI CoE 중심, 데이터 기반 의사결정 체계 확립</p></div>
+                     <div class="conclusion-card people"><h3>인재 양성</h3><p>'AI-Augmented IP Analyst' 양성을 위한 체계적 지원</p></div>
+                     <div class="conclusion-card process"><h3>프로세스 혁신</h3><p>'인간-AI 협업' 기반, 생산성과 품질의 동시 극대화</p></div>
+                     <div class="conclusion-card culture"><h3>문화 정착</h3><p>도전과 혁신을 장려하고, 윤리·보안 리스크는 철저히 관리</p></div>
+                 </div>
+                 <h2 style="margin-top: 5vh; color: var(--c-accent);">“지금, 파일럿에서 플랫폼으로”</h2>
+            </section>
+        </div>
+
+        <div id="nav-controls">
+            <button id="prev-btn" class="nav-button"><i class="fas fa-arrow-left"></i></button>
+            <button id="next-btn" class="nav-button"><i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div id="slide-counter"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const slideCounter = document.getElementById('slide-counter');
+            
+            let currentSlide = 0;
+
+            function showSlide(index) {
+                const activeSlides = document.querySelectorAll('.slide');
+                if (index >= activeSlides.length) index = 0;
+                else if (index < 0) index = activeSlides.length - 1;
+                
+                activeSlides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+                currentSlide = index;
+                updateCounter();
+            }
+
+            function updateCounter() {
+                const activeSlides = document.querySelectorAll('.slide');
+                if (slideCounter) slideCounter.textContent = `${currentSlide + 1} / ${activeSlides.length}`;
+            }
+
+            if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+            if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') showSlide(currentSlide + 1);
+                else if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+            });
+
+            showSlide(0);
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
